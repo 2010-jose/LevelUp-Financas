@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Level Up | Investimentos</title>
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5409/5409831.png">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+    --bg:#050505;
+    --card:#121214;
+    --primary:#8257e5;
+    --secondary:#00d084;
+    --text:#e1e1e6;
+    --text-support:#a8a8b3;
+    --border:#29292e;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter','Segoe UI',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    height:100vh;
+    overflow:hidden;
+}
+
+/* LOGIN */
+
+#login-screen{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top right,#2a145c 0%,#050505 60%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    padding:30px;
+}
+
+.login-container{
+    width:100%;
+    max-width:1100px;
+    min-height:650px;
+    background:rgba(18,18,20,.88);
+    border:1px solid rgba(255,255,255,.05);
+    backdrop-filter:blur(16px);
+    border-radius:30px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.login-left{
+    padding:70px;
+    border-right:1px solid rgba(255,255,255,.05);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.login-left h1{
+    font-size:4rem;
+    letter-spacing:-2px;
+    margin-bottom:20px;
+}
+
+.logo-dot{
+    color:var(--primary);
+}
+
+.main-slogan{
+    font-size:1.5rem;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.sub-slogan{
+    color:var(--text-support);
+    line-height:1.8;
+}
+
+.feature{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.05);
+    padding:18px;
+    border-radius:18px;
+    margin-top:15px;
+}
+
+.feature b{
+    display:block;
+    margin-bottom:6px;
+}
+
+.feature p{
+    color:var(--text-support);
+    font-size:.92rem;
+}
+
+.login-right{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:70px;
+}
+
+.login-box{
+    width:100%;
+    max-width:400px;
+}
+
+.login-mini{
+    color:var(--primary);
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.login-box h2{
+    font-size:2.2rem;
+    margin:10px 0;
+}
+
+.login-box p{
+    color:var(--text-support);
+    margin-bottom:30px;
+}
+
+.login-box input{
+    width:100%;
+    background:#1a1a1e;
+    border:2px solid var(--border);
+    color:white;
+    padding:16px;
+    border-radius:14px;
+    outline:none;
+    margin-bottom:25px;
+    transition:.3s;
+}
+
+.login-box input:focus{
+    border-color:var(--primary);
+}
+
+.btn{
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#8257e5,#9b7bf0);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.1);
+}
+
+/* HEADER */
+
+header{
+    padding:20px;
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* CONTENT */
+
+.content{
+    height:calc(100vh - 145px);
+    overflow-y:auto;
+    padding:20px;
+}
+
+.lesson-card,
+.activity-card,
+.stock-card,
+.chart-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.hidden{
+    display:none;
+}
+
+.btn-sec{
+    width:auto;
+    background:var(--secondary);
+    color:#000;
+    padding:10px 16px;
+}
+
+/* NAV */
+
+nav{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:var(--card);
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-around;
+    padding:15px 0;
+}
+
+.nav-item{
+    text-align:center;
+    cursor:pointer;
+    opacity:.45;
+}
+
+.nav-item.active{
+    opacity:1;
+    color:var(--primary);
+}
+
+.nav-icon{
+    display:block;
+    font-size:1.4rem;
+    margin-bottom:4px;
+}
+
+/* CHAT */
+
+.social-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.online-badge{
+    background:rgba(0,208,132,.1);
+    color:var(--secondary);
+    border:1px solid rgba(0,208,132,.2);
+    padding:10px 16px;
+    border-radius:999px;
+}
+
+.chat-wrapper{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:20px;
+    height:calc(100vh - 290px);
+}
+
+.chat-sidebar,
+.chat-main{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+}
+
+.chat-sidebar{
+    padding:20px;
+}
+
+.community-avatar{
+    width:55px;
+    height:55px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#8257e5,#9b7bf0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.online-user{
+    margin-top:15px;
+    padding:12px;
+    background:#18181b;
+    border-radius:12px;
+}
+
+.chat-main{
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+#chat-messages{
+    flex:1;
+    overflow-y:auto;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.message-row{
+    display:flex;
+    gap:12px;
+}
+
+.message-row.me{
+    flex-direction:row-reverse;
+}
+
+.message-avatar{
+    width:42px;
+    height:42px;
+    border-radius:14px;
+    background:#232327;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.message-avatar.admin{
+    background:linear-gradient(135deg,#00d084,#00b06f);
+    color:#000;
+}
+
+.message-content{
+    max-width:75%;
+}
+
+.message-user{
+    color:var(--text-support);
+    font-size:.8rem;
+    margin-bottom:5px;
+}
+
+.message-bubble{
+    background:#1d1d22;
+    border:1px solid var(--border);
+    padding:14px 16px;
+    border-radius:18px;
+}
+
+.message-row.me .message-bubble{
+    background:linear-gradient(135deg,#8257e5,#9b7bf0);
+    border:none;
+}
+
+.chat-input{
+    border-top:1px solid var(--border);
+    padding:18px;
+    display:flex;
+    gap:12px;
+}
+
+.chat-input input{
+    flex:1;
+    background:#1a1a1e;
+    border:2px solid var(--border);
+    color:white;
+    border-radius:14px;
+    padding:15px;
+    outline:none;
+}
+
+.chat-send{
+    border:none;
+    background:linear-gradient(135deg,#8257e5,#9b7bf0);
+    color:white;
+    border-radius:14px;
+    padding:0 24px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.quiz-option{
+    margin-top:10px;
+}
+
+canvas{
+    max-height:300px;
+}
+
+@media(max-width:900px){
+
+    .login-container{
+        grid-template-columns:1fr;
+    }
+
+    .login-left{
+        display:none;
+    }
+
+    .chat-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .chat-sidebar{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login-screen">
+
+    <div class="login-container">
+
+        <div class="login-left">
+
+            <div>
+
+                <h1>
+                    Level<span class="logo-dot">Up</span>
+                </h1>
+
+                <div class="main-slogan">
+                    Invista. Aprenda. Evolua.
+                </div>
+
+                <div class="sub-slogan">
+                    Transforme conhecimento em capital
+                    através de uma experiência moderna
+                    de educação financeira.
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="feature">
+                    <b>📚 Educação Financeira</b>
+                    <p>Aprenda investimentos na prática.</p>
+                </div>
+
+                <div class="feature">
+                    <b>📈 Mercado Simulado</b>
+                    <p>Invista em ações reais da bolsa brasileira.</p>
+                </div>
+
+                <div class="feature">
+                    <b>💰 Ganhos por Evolução</b>
+                    <p>Ganhe créditos ao concluir módulos e quizzes.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="login-right">
+
+            <div class="login-box">
+
+                <small class="login-mini">
+                    ACESSAR PLATAFORMA
+                </small>
+
+                <h2>
+                    Bem-vindo(a)
+                </h2>
+
+                <p>
+                    Entre para iniciar sua jornada financeira.
+                </p>
+
+                <input
+                    type="text"
+                    id="user-name-input"
+                    placeholder="Digite seu nome"
+                >
+
+                <button class="btn" onclick="iniciar()">
+                    Entrar na Plataforma
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <div>
+
+        <small style="color:var(--text-support)">
+            Investidor(a)
+        </small>
+
+        <div id="display-name"
+        style="font-weight:800;font-size:1.1rem;">
+            -
+        </div>
+
+    </div>
+
+    <div style="text-align:right;">
+
+        <small style="color:var(--secondary);font-weight:bold;">
+            SALDO
+        </small>
+
+        <div id="balance"
+        style="font-weight:800;color:var(--secondary);font-size:1.1rem;">
+            0.00
+        </div>
+
+    </div>
+
+</header>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+    <!-- HOME -->
+
+    <section id="sec-home">
+
+        <div class="chart-box">
+
+            <h2 style="margin-bottom:20px;">
+                Evolução da Carteira 📊
+            </h2>
+
+            <canvas id="walletChart"></canvas>
+
+        </div>
+
+        <h2 style="margin-bottom:20px;">
+            Trilhas Remuneradas 📚
+        </h2>
+
+        <div id="lessons-list"></div>
+
+    </section>
+
+    <!-- ATIVIDADES -->
+
+    <section id="sec-atividades" class="hidden">
+
+        <h2 style="margin-bottom:20px;">
+            Atividades 🧠
+        </h2>
+
+        <div id="activity-container">
+
+            <div class="activity-card">
+
+                <small style="color:var(--primary);font-weight:700;">
+                    QUIZ #1
+                </small>
+
+                <h3 style="margin:10px 0;">
+                    O que é uma Reserva de Emergência?
+                </h3>
+
+                <p style="color:var(--text-support);margin-bottom:18px;">
+                    Escolha a alternativa correta:
+                </p>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,true,100)">
+                    Dinheiro guardado para imprevistos.
+                </button>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,false,0)">
+                    Dinheiro usado para apostas.
+                </button>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,false,0)">
+                    Valor investido apenas em criptomoedas.
+                </button>
+
+            </div>
+
+            <div class="activity-card">
+
+                <small style="color:var(--primary);font-weight:700;">
+                    QUIZ #2
+                </small>
+
+                <h3 style="margin:10px 0;">
+                    O que significa diversificação?
+                </h3>
+
+                <p style="color:var(--text-support);margin-bottom:18px;">
+                    Escolha a alternativa correta:
+                </p>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,false,0)">
+                    Investir tudo em uma única ação.
+                </button>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,true,150)">
+                    Distribuir investimentos em vários ativos.
+                </button>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,false,0)">
+                    Comprar ações aleatórias.
+                </button>
+
+            </div>
+
+            <div class="activity-card">
+
+                <small style="color:var(--primary);font-weight:700;">
+                    QUIZ #3
+                </small>
+
+                <h3 style="margin:10px 0;">
+                    O que é inflação?
+                </h3>
+
+                <p style="color:var(--text-support);margin-bottom:18px;">
+                    Escolha a alternativa correta:
+                </p>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,false,0)">
+                    Crescimento da bolsa.
+                </button>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,true,200)">
+                    Aumento geral dos preços.
+                </button>
+
+                <button class="btn quiz-option"
+                onclick="answerQuiz(this,false,0)">
+                    Queda permanente do dólar.
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- AÇÕES -->
+
+    <section id="sec-acoes" class="hidden">
+
+        <h2 style="margin-bottom:20px;">
+            Mercado Brasileiro 📈
+        </h2>
+
+        <div id="stocks-list"></div>
+
+    </section>
+
+    <!-- CARTEIRA -->
+
+    <section id="sec-carteira" class="hidden">
+
+        <h2 style="margin-bottom:20px;">
+            Minha Carteira 💼
+        </h2>
+
+        <div id="portfolio-list"></div>
+
+    </section>
+
+    <!-- COMUNIDADE -->
+
+    <section id="sec-comunidade" class="hidden">
+
+        <div class="social-header">
+
+            <div>
+                <h2>Comunidade 🌍</h2>
+            </div>
+
+            <div class="online-badge">
+                128 online
+            </div>
+
+        </div>
+
+        <div class="chat-wrapper">
+
+            <div class="chat-sidebar">
+
+                <div class="community-avatar">
+                    LU
+                </div>
+
+                <b id="community-user-name">
+                    Investidor
+                </b>
+
+                <div class="online-user">
+                    @TraderXP
+                </div>
+
+                <div class="online-user">
+                    @CryptoMax
+                </div>
+
+                <div class="online-user">
+                    @ValueHunter
+                </div>
+
+            </div>
+
+            <div class="chat-main">
+
+                <div id="chat-messages">
+
+                    <div class="message-row">
+
+                        <div class="message-avatar admin">
+                            A
+                        </div>
+
+                        <div class="message-content">
+
+                            <div class="message-user">
+                                @Admin
+                            </div>
+
+                            <div class="message-bubble">
+                                Bem-vindos à comunidade da LevelUp 🚀
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="chat-input">
+
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Digite sua mensagem..."
+                        onkeypress="handleChatEnter(event)"
+                    >
+
+                    <button class="chat-send"
+                    onclick="sendMessage()">
+                        Enviar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- NAV -->
+
+<nav>
+
+    <div class="nav-item active"
+    onclick="nav('sec-home',this)">
+        <span class="nav-icon">🏠</span>
+        Home
+    </div>
+
+    <div class="nav-item"
+    onclick="nav('sec-atividades',this)">
+        <span class="nav-icon">📝</span>
+        Atividades
+    </div>
+
+    <div class="nav-item"
+    onclick="nav('sec-acoes',this)">
+        <span class="nav-icon">📈</span>
+        Ações
+    </div>
+
+    <div class="nav-item"
+    onclick="nav('sec-carteira',this)">
+        <span class="nav-icon">💼</span>
+        Carteira
+    </div>
+
+    <div class="nav-item"
+    onclick="nav('sec-comunidade',this)">
+        <span class="nav-icon">🌍</span>
+        Social
+    </div>
+
+</nav>
+
+<script>
+
+let chart;
+
+let userData = {
+    name:"",
+    balance:0,
+    wallet:[]
+};
+
+const lessons = [
+    {t:"Mindset Milionário",r:50},
+    {t:"Reserva de Emergência",r:100},
+    {t:"Renda Fixa",r:150},
+    {t:"Dividendos",r:200}
+];
+
+const market = [
+    {t:'PETR4',p:38.71},
+    {t:'VALE3',p:63.42},
+    {t:'ITUB4',p:34.19},
+    {t:'BBDC4',p:14.52},
+    {t:'ABEV3',p:12.88}
+];
+
+function iniciar(){
+
+    const name =
+        document.getElementById('user-name-input')
+        .value.trim();
+
+    if(name.length < 3){
+        return alert("Mínimo 3 letras.");
+    }
+
+    userData.name = name;
+
+    document.getElementById('display-name')
+    .innerText = name;
+
+    document.getElementById('community-user-name')
+    .innerText = name;
+
+    document.getElementById('login-screen')
+    .style.display = 'none';
+
+    renderLessons();
+    renderStocks();
+    updateUI();
+    createChart();
+}
+
+function renderLessons(){
+
+    const container =
+        document.getElementById('lessons-list');
+
+    container.innerHTML =
+        lessons.map(l=>`
+
+        <div class="lesson-card">
+
+            <h3 style="margin-bottom:10px;">
+                ${l.t}
+            </h3>
+
+            <p style="color:var(--secondary);
+            margin-bottom:15px;">
+                Ganho: R$ ${l.r.toFixed(2)}
+            </p>
+
+            <button class="btn"
+            onclick="completeLesson(${l.r})">
+
+                Estudar e Ganhar
+
+            </button>
+
+        </div>
+
+        `).join('');
+}
+
+function completeLesson(value){
+
+    userData.balance += value;
+
+    updateUI();
+
+    alert(`Você ganhou R$ ${value.toFixed(2)}!`);
+}
+
+function renderStocks(){
+
+    const list =
+        document.getElementById('stocks-list');
+
+    list.innerHTML =
+        market.map(stock=>`
+
+        <div class="stock-card"
+        style="display:flex;
+        justify-content:space-between;
+        align-items:center;">
+
+            <div>
+
+                <b style="font-size:1.1rem;">
+                    ${stock.t}
+                </b>
+
+                <br>
+
+                <span style="color:var(--secondary)">
+                    R$ ${stock.p.toFixed(2)}
+                </span>
+
+            </div>
+
+            <button class="btn btn-sec"
+            onclick="buy('${stock.t}',${stock.p})">
+
+                Comprar
+
+            </button>
+
+        </div>
+
+        `).join('');
+}
+
+function buy(t,p){
+
+    if(userData.balance >= p){
+
+        userData.balance -= p;
+
+        userData.wallet.push({t,p});
+
+        updateUI();
+
+        updateChart();
+
+        alert(`Comprado: ${t}`);
+
+    }else{
+        alert("Saldo insuficiente!");
+    }
+}
+
+function updateUI(){
+
+    document.getElementById('balance')
+    .innerText =
+        userData.balance.toFixed(2);
+
+    const portfolio =
+        document.getElementById('portfolio-list');
+
+    if(userData.wallet.length === 0){
+
+        portfolio.innerHTML =
+        '<p style="color:var(--text-support)">Carteira vazia.</p>';
+
+        return;
+    }
+
+    portfolio.innerHTML =
+        userData.wallet.map(item=>`
+
+        <div class="stock-card">
+
+            <b>${item.t}</b>
+
+            <div style="color:var(--secondary);margin-top:8px;">
+                R$ ${item.p.toFixed(2)}
+            </div>
+
+        </div>
+
+        `).join('');
+}
+
+function createChart(){
+
+    chart = new Chart(
+        document.getElementById('walletChart'),
+        {
+            type:'line',
+            data:{
+                labels:['Início'],
+                datasets:[{
+                    label:'Patrimônio',
+                    data:[0],
+                    borderColor:'#8257e5',
+                    backgroundColor:'rgba(130,87,229,.2)',
+                    fill:true,
+                    tension:.4
+                }]
+            }
+        }
+    );
+}
+
+function updateChart(){
+
+    const total =
+        userData.wallet.reduce(
+            (acc,item)=>acc+item.p,0
+        );
+
+    chart.data.labels.push(
+        `Compra ${chart.data.labels.length}`
+    );
+
+    chart.data.datasets[0].data.push(total);
+
+    chart.update();
+}
+
+function nav(id,el){
+
+    document.querySelectorAll('section')
+    .forEach(s=>s.classList.add('hidden'));
+
+    document.querySelectorAll('.nav-item')
+    .forEach(n=>n.classList.remove('active'));
+
+    document.getElementById(id)
+    .classList.remove('hidden');
+
+    el.classList.add('active');
+}
+
+function answerQuiz(button,correct,reward){
+
+    const card =
+        button.closest('.activity-card');
+
+    if(card.classList.contains('done')) return;
+
+    card.classList.add('done');
+
+    const buttons =
+        card.querySelectorAll('button');
+
+    buttons.forEach(btn=>{
+        btn.disabled = true;
+        btn.style.opacity = '.6';
+    });
+
+    if(correct){
+
+        button.style.background =
+        'linear-gradient(135deg,#00d084,#00b06f)';
+
+        button.style.color = '#000';
+
+        userData.balance += reward;
+
+        updateUI();
+
+        alert(
+            `Resposta correta! Você ganhou R$ ${reward.toFixed(2)}`
+        );
+
+    }else{
+
+        button.style.background = '#ff4d4d';
+
+        alert('Resposta incorreta.');
+
+    }
+}
+
+function sendMessage(){
+
+    const input =
+        document.getElementById('chat-input');
+
+    const text = input.value.trim();
+
+    if(!text) return;
+
+    const chat =
+        document.getElementById('chat-messages');
+
+    const row =
+        document.createElement('div');
+
+    row.className = 'message-row me';
+
+    row.innerHTML = `
+        <div class="message-avatar">
+            ${userData.name.substring(0,2).toUpperCase()}
+        </div>
+
+        <div class="message-content">
+
+            <div class="message-user">
+                @${userData.name}
+            </div>
+
+            <div class="message-bubble">
+                ${text}
+            </div>
+
+        </div>
+    `;
+
+    chat.appendChild(row);
+
+    input.value = "";
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function handleChatEnter(event){
+
+    if(event.key === 'Enter'){
+        sendMessage();
+    }
+}
+
+</script>
+
+</body>
+</html>
